@@ -47,6 +47,8 @@ Or in batches
 Loquacious.resources.putAll(items)
 ```
 
+Since your server wont probably know whats the int value of R.string.whatever, you should rely on `Resources#getIdentifier(String,String,String)`, and map the name your server gives you with its integer value.
+
 ### Retrieving a resource
 
 As you would do normally today on android, but simply use our resources! The methods are exactly the same, so dont worry about anything:
@@ -69,7 +71,7 @@ Loquacious.instance.subscribe { locale ->
 
 And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale)->Unit)`
 
-### Usage in this repo
+### Working with this repo
 
 If you would wish to check out the demo application, here are the steps to make it work:
 1. Clone the repository
