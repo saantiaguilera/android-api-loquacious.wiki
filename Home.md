@@ -1,1 +1,80 @@
-Welcome to the android-api-loquacious wiki!
+## Loquacious
+
+Loquacious is a library for storing localized resources. 
+
+Loquacious requires only a minimum api level of 14.
+
+This library is born as a proof of concept, aiming to decrease the size of android applications. For this, this library aims at:
+- Reducing the .arsc symbol table. Instead of having a lot of localization files with strings, they are retrieved on demand. Making the .arsc only have 1 symbol per entry
+- Reducing the res/ files. As now you should only define the resources, but empty (they will get downloaded at a later stage)
+- Keeping the developer ways of coding intact, you will still reference them as `R.whatever.whatever`
+
+## Installation
+
+TBD
+
+## Usage
+
+### Initialization
+
+First, initialize Loquacious.
+
+```kotlin
+Loquacious.initialize(this, object : Serializer {
+  override fun <T> serialize(item: Item<T>): String {
+    return Gson().toJson(item)
+  }
+
+  override fun <T> hidrate(string: String, classType: Class<T>): Item<T> {
+    return Gson().fromJson(string, object : TypeToken<Item<T>>() {}.type)
+  }
+})
+```
+
+To avoid coupling this library to a specific parser, we have delegated this logic to you. Here as an example I assume you use GSON, but you could easily implement this for whichever string parser you have.
+
+### Adding strings
+
+Forget which locale you are currently on, simply create the string you would like to save, and commit it to the resources.
+
+```kotlin
+Loquacious.resources.put(Item(R.string.whatever, "string says whatever"))
+```
+
+Or in batches
+
+```kotlin
+Loquacious.resources.putAll(items)
+```
+
+Since your server wont probably know whats the int value of R.string.whatever, you should rely on `Resources#getIdentifier(String,String,String)`, and map the name your server gives you with its integer value.
+
+### Retrieving a resource
+
+As you would do normally today on android, but simply use our resources! The methods are exactly the same, so dont worry about anything:
+
+```kotlin
+Loquacious.resources.getQuantityString(R.plurals.whatever, 2)
+Loquacious.resources.getString(R.string.whatever)
+Loquacious.resources.getDimensionPixelSize(R.dimen.whatever) // No idea why would you store a dimension localized.. But you can.
+```
+
+### Subscribing to locale changes
+
+Of course, you should have an easy way to know when the locale changed, so you can retrieve the new strings.. Since I already have to detect this I provide a simple interface for subscribing to this events. **Watchout I keep them as strong references!**
+
+```kotlin
+Loquacious.instance.subscribe { locale ->
+  Log.w("Test", "Locale changed to $locale!")
+}
+```
+
+And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale)->Unit)`
+
+### Working with this repo
+
+If you would wish to check out the demo application, here are the steps to make it work:
+1. Clone the repository
+2. Run `./gradlew server:run` on a console. Leave it as it is, since it will be running the server
+3. Run the `demo-app` in an emulator (since I have retrofit configured with the IP of a localhost redirect emulator)
+4. Use it.
