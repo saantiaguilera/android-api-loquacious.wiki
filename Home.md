@@ -73,7 +73,11 @@ Loquacious.instance.subscribe { locale ->
 
 And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale)->Unit)`
 
-### Working with this repo
+## Proguard
+
+Loquacious already supports proguard transitively. So no need to add custom rules :)
+
+## Working with this repo
 
 If you would wish to check out the demo application, here are the steps to make it work:
 1. Clone the repository
