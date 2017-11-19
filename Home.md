@@ -11,7 +11,9 @@ This library is born as a proof of concept, aiming to decrease the size of andro
 
 ## Installation
 
-TBD
+Add it to your dependencies `build.gradle`
+
+    compile 'com.saantiaguilera.loquacious:loquacious:latest.version'
 
 ## Usage
 
