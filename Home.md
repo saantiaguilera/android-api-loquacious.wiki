@@ -4,16 +4,20 @@ Loquacious is a library for storing localized resources.
 
 Loquacious requires only a minimum api level of 14.
 
-This library is born as a proof of concept, aiming to decrease the size of android applications. For this, this library aims at:
+This library is born **as a proof of concept**, aiming to decrease the size of android applications. For this, this library aims at:
 - Reducing the .arsc symbol table. Instead of having a lot of localization files with strings, they are retrieved on demand. Making the .arsc only have 1 symbol per entry
 - Reducing the res/ files. As now you should only define the resources, but empty (they will get downloaded at a later stage)
 - Keeping the developer ways of coding intact, you will still reference them as `R.whatever.whatever`
+
+Please note that there are still features unimplemented (although the objective is to have them), such as multiple decentralized stores. In the `Future` section I describe the missing ones.
 
 ## Installation
 
 Add it to your dependencies `build.gradle`
 
     compile 'com.saantiaguilera.loquacious:loquacious:latest.version'
+    compile 'com.saantiaguliera.loquacious:locales:latest.version'
+    compile 'com.saantiaguilera.loquacious:etc:latest.version' // Unimplemented
 
 ## Usage
 
@@ -23,6 +27,10 @@ First, initialize Loquacious.
 
 ```kotlin
 Loquacious.initialize(context)
+  .with(LocaleStore()) // Implemented
+  .with(dimensionStore) // Unimplemented
+  .with(imagesStore) // Unimplemented
+  ...
 ```
 
 Careful this should only be done once!
@@ -58,12 +66,12 @@ Loquacious.resources.getDimensionPixelSize(R.dimen.whatever) // No idea why woul
 Of course, you should have an easy way to know when the locale changed, so you can retrieve the new strings.. Since I already have to detect this I provide a simple interface for subscribing to this events. **Watchout I keep them as strong references!**
 
 ```kotlin
-Loquacious.instance.subscribe { locale ->
+Loquacious.instance.subscribe { locale: Locale ->
   Log.w("Test", "Locale changed to $locale!")
 }
 ```
 
-And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale)->Unit)`
+And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale) -> Unit)`
 
 ## Using context resources
 
@@ -72,6 +80,8 @@ If you wish, you can override activity / application / whatever context wrapper 
 override fun attachBaseContext(base: Context?) = super.attachBaseContext(Loquacious.wrap(base!!))
 ```
 
+**You should do this after initialization!**
+
 This will make the `context.resources` be the same as Loquacious, thus even using resources from xml will first try to fetch them from loquacious :)
 
 ## Generics
@@ -79,6 +89,7 @@ This will make the `context.resources` be the same as Loquacious, thus even usin
 If you haven't noted, the `Item` class provides whichever type of value you'd like for storing. This means you can store whichever DTO / object you want in a localized way if you want to.
 
 ```kotlin
+Loquacious.resources.put(Item(R.string.dto, MyDto(...))
 Loquacious.resources.get<MyDto>(R.string.dto)
 ```
 ## Proguard
@@ -87,7 +98,7 @@ Loquacious already supports proguard transitively. So no need to add custom rule
 
 ## Future enhacements
 
-- Create multiple independent stores, to give support also to different system features (eg screen densities / architectures / wver)
+- Create multiple independent stores, to give support also to different dynamic system features (eg screen densities / wver)
 - Create decentralized stores, so we could also make images or raw files demandable and not just String wrapped stuff
 
 ## Working with this repo
