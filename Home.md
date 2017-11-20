@@ -101,6 +101,10 @@ Loquacious already supports proguard transitively. So no need to add custom rule
 - Create multiple independent stores, to give support also to different dynamic system features (eg screen densities / wver)
 - Create decentralized stores, so we could also make images or raw files demandable and not just String wrapped stuff
 
+## Implementing a custom storage
+
+Of course, you can implement your own storage! Simply implement the `Store` class and when initializing add it with `.with(store)` :)
+
 ## Examples
 
 In the demo-app you can find a simple example to retrieve a "Hello World" string in the language the phone sets, you'll realize that even though we get the resource as a normal developer does (we even use it in the `TextView` xml), theres no string written in the resources xmls
