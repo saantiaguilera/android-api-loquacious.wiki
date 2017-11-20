@@ -30,7 +30,7 @@ Loquacious.initialize(context)
   .with(LocaleStore())  // Implemented
   .with(dimensionStore) // Unimplemented
   .with(imagesStore)    // Unimplemented
-  ...                   // Unimplemented
+  ...
 ```
 
 Careful this should only be done once!
@@ -61,18 +61,6 @@ Loquacious.resources.getString(R.string.whatever)
 Loquacious.resources.getDimensionPixelSize(R.dimen.whatever) // No idea why would you store a dimension localized.. But you can.
 ```
 
-### Subscribing to locale changes
-
-Of course, you should have an easy way to know when the locale changed, so you can retrieve the new strings.. Since I already have to detect this I provide a simple interface for subscribing to this events. **Watchout I keep them as strong references!**
-
-```kotlin
-Loquacious.instance.subscribe { locale: Locale ->
-  Log.w("Test", "Locale changed to $locale!")
-}
-```
-
-And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale) -> Unit)`
-
 ## Using context resources
 
 If you wish, you can override activity / application / whatever context wrapper you use and do:
@@ -92,18 +80,59 @@ If you haven't noted, the `Item` class provides whichever type of value you'd li
 Loquacious.resources.put(Item(R.string.dto, MyDto(...))
 Loquacious.resources.get<MyDto>(R.string.dto)
 ```
+
+## Locale API
+
+The locale api currently supports every type of resource except `drawable`, as it stores in plain text (and we wont do ultra ugly base64 transformations)
+
+### Subscribing to locale changes
+
+Of course, you should have an easy way to know when the locale changed, so you can retrieve the new strings.. Since I already have to detect this I provide a simple interface for subscribing to this events. **Watchout I keep them as strong references!**
+
+```kotlin
+Loquacious.instance.subscribe { locale: Locale ->
+  Log.w("Test", "Locale changed to $locale!")
+}
+```
+
+And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale) -> Unit)`
+
+## Advanced
+
+### Implementing a custom storage
+
+Of course, you can implement your own storage! Simply implement the `Store` class and when initializing add it with `.with(store)` :)
+
+### Storing in a specific storage
+
+If you'd like to store something in a specific storage (else we will find the first that fits that type of resource), you can do it specifying it:
+```kotlin
+Loquacious.resources.put(Item(R.string.hello, "Hej!"), LocaleStore::class)
+```
+
+Since it would be tedious to keep all instances of the created stores, and there can only be one for each type, just specify the `::class` and we will do the rest.
+
+### Retrieving from a specific storage
+
+Pretty much the same deal as storing
+```kotlin
+Loquacious.resources.get(R.string.hello, LocaleStore::class)
+```
+
+### Clearing a specific store
+
+Again, pretty much the same as getting or putting:
+```kotlin
+Loquacious.resources.clear(LocaleStore::class)
+```
+
 ## Proguard
 
 Loquacious already supports proguard transitively. So no need to add custom rules :)
 
 ## Future enhacements
 
-- Create multiple independent stores, to give support also to different dynamic system features (eg screen densities / wver)
-- Create decentralized stores, so we could also make images or raw files demandable and not just String wrapped stuff
-
-## Implementing a custom storage
-
-Of course, you can implement your own storage! Simply implement the `Store` class and when initializing add it with `.with(store)` :)
+- Create other stores
 
 ## Examples
 
