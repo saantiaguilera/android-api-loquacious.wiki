@@ -22,18 +22,10 @@ Add it to your dependencies `build.gradle`
 First, initialize Loquacious.
 
 ```kotlin
-Loquacious.initialize(this, object : Serializer {
-  override fun <T> serialize(item: Item<T>): String {
-    return Gson().toJson(item)
-  }
-
-  override fun <T> hidrate(string: String, classType: Class<T>): Item<T> {
-    return Gson().fromJson(string, object : TypeToken<Item<T>>() {}.type)
-  }
-})
+Loquacious.initialize(context)
 ```
 
-To avoid coupling this library to a specific parser, we have delegated this logic to you. Here as an example I assume you use GSON, but you could easily implement this for whichever string parser you have.
+Careful this should only be done once!
 
 ### Adding strings
 
@@ -73,9 +65,30 @@ Loquacious.instance.subscribe { locale ->
 
 And of course, you can unsubscribe them with `Loquacious#unsubscribe((Locale)->Unit)`
 
+## Using context resources
+
+If you wish, you can override activity / application / whatever context wrapper you use and do:
+```kotlin
+override fun attachBaseContext(base: Context?) = super.attachBaseContext(Loquacious.wrap(base!!))
+```
+
+This will make the `context.resources` be the same as Loquacious, thus even using resources from xml will first try to fetch them from loquacious :)
+
+## Generics
+
+If you haven't noted, the `Item` class provides whichever type of value you'd like for storing. This means you can store whichever DTO / object you want in a localized way if you want to.
+
+```kotlin
+Loquacious.resources.get<MyDto>(R.string.dto)
+```
 ## Proguard
 
 Loquacious already supports proguard transitively. So no need to add custom rules :)
+
+## Future enhacements
+
+- Create multiple independent stores, to give support also to different system features (eg screen densities / architectures / wver)
+- Create decentralized stores, so we could also make images or raw files demandable and not just String wrapped stuff
 
 ## Working with this repo
 
