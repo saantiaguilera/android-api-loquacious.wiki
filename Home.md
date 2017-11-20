@@ -35,12 +35,17 @@ Loquacious.initialize(context)
 
 Careful this should only be done once!
 
-### Adding strings
+### Adding elements
 
-Forget which locale you are currently on, simply create the string you would like to save, and commit it to the resources.
+Forget which locale you are currently on, simply create the element you would like to save, and commit it to the resources.
 
 ```kotlin
-Loquacious.resources.put(Item(R.string.whatever, "string says whatever"))
+// A string:
+Loquacious.resources.put(Item(R.string.string, "string says whatever"))
+// An int:
+Loquacious.resources.put(Item(R.integer.int, 1234))
+// A plural of type 'two'
+Loquacious.resources.put(Item(R.plurals.plural, "plural for TWO", 2))
 ```
 
 Or in batches
