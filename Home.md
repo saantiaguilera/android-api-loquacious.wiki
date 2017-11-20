@@ -27,10 +27,10 @@ First, initialize Loquacious.
 
 ```kotlin
 Loquacious.initialize(context)
-  .with(LocaleStore()) // Implemented
+  .with(LocaleStore())  // Implemented
   .with(dimensionStore) // Unimplemented
-  .with(imagesStore) // Unimplemented
-  ...
+  .with(imagesStore)    // Unimplemented
+  ...                   // Unimplemented
 ```
 
 Careful this should only be done once!
@@ -100,6 +100,10 @@ Loquacious already supports proguard transitively. So no need to add custom rule
 
 - Create multiple independent stores, to give support also to different dynamic system features (eg screen densities / wver)
 - Create decentralized stores, so we could also make images or raw files demandable and not just String wrapped stuff
+
+## Examples
+
+In the demo-app you can find a simple example to retrieve a "Hello World" string in the language the phone sets, you'll realize that even though we get the resource as a normal developer does (we even use it in the `TextView` xml), theres no string written in the resources xmls
 
 ## Working with this repo
 
