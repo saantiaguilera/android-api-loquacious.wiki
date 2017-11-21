@@ -83,7 +83,7 @@ override fun attachBaseContext(base: Context?) = super.attachBaseContext(Loquaci
 
 **You should do this after initialization!**
 
-This will make the `context.resources` be the same as Loquacious, thus even using resources from xml will first try to fetch them from loquacious :)
+This will make the `context.resources` be the same as Loquacious, thus you can avoid the boilerplate of calling `Loquacious.resources` and even using resources from xml will first try to fetch them from loquacious! :)
 
 ### Generics
 
