@@ -27,9 +27,9 @@ First, initialize Loquacious.
 
 ```kotlin
 Loquacious.initialize(context)
-  .with(LocaleStore())  // Implemented
-  .with(dimensionStore) // Unimplemented
-  .with(imagesStore)    // Unimplemented
+  .with(LocaleStore(context))  // Implemented
+  .with(dimensionStore)        // Unimplemented
+  .with(imagesStore)           // Unimplemented
   ...
 ```
 
@@ -37,7 +37,7 @@ Careful this should only be done once!
 
 ### Adding elements
 
-Forget which locale you are currently on, simply create the element you would like to save, and commit it to the resources.
+Forget about which locale you are currently on, simply create the element you would like to save, and commit it to the resources. This will save it for the current system locale
 
 ```kotlin
 // A string:
@@ -66,7 +66,15 @@ Loquacious.resources.getString(R.string.whatever)
 Loquacious.resources.getDimensionPixelSize(R.dimen.whatever) // No idea why would you store a dimension localized.. But you can.
 ```
 
-## Using context resources
+### Clearing stores
+
+```kotlin
+Loquacious.resources.clear()
+```
+
+And we will clear all the stores
+
+### Using context resources
 
 If you wish, you can override activity / application / whatever context wrapper you use and do:
 ```kotlin
@@ -77,7 +85,7 @@ override fun attachBaseContext(base: Context?) = super.attachBaseContext(Loquaci
 
 This will make the `context.resources` be the same as Loquacious, thus even using resources from xml will first try to fetch them from loquacious :)
 
-## Generics
+### Generics
 
 If you haven't noted, the `Item` class provides whichever type of value you'd like for storing. This means you can store whichever DTO / object you want in a localized way if you want to.
 
