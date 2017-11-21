@@ -145,7 +145,11 @@ Loquacious already supports proguard transitively. So no need to add custom rule
 
 ## Future enhacements
 
-- Create other stores
+- Create other stores (supporting screen size changes || dpi changes || drawables support || raw files support)
+- Add a `loadResources` from assets, with this:
+  * We can have defaults
+  * We can remove them, lets say the terms&conditions once they have agreed.
+  * We avoid the network latency it imposes on those resources
 
 ## Examples
 
