@@ -83,7 +83,7 @@ override fun attachBaseContext(base: Context?) = super.attachBaseContext(Loquaci
 
 **You should do this after initialization!**
 
-This will make the `context.resources` be the same as Loquacious, thus you can avoid the boilerplate of calling `Loquacious.resources` and even using resources from xml will first try to fetch them from loquacious! :)
+This will make the `context.resources` be the same as Loquacious, thus you can avoid the boilerplate of calling `Loquacious.resources` :)
 
 ### Generics
 
@@ -153,7 +153,7 @@ Loquacious already supports proguard transitively. So no need to add custom rule
 
 ## Examples
 
-In the demo-app you can find a simple example to retrieve a "Hello World" string in the language the phone sets, you'll realize that even though we get the resource as a normal developer does (we even use it in the `TextView` xml), theres no string written in the resources xmls
+In the demo-app you can find a simple example to retrieve a "Hello World" string in the language the phone sets, you'll realize that even though we get the resource as a normal developer does, theres no string written in the resources xmls
 
 ## Working with this repo
 
